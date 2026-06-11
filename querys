@@ -1,0 +1,89 @@
+-- Write a query to find the total number of records in the netflix_titles table. 
+select * from netflix_titles;
+
+-- Display records directed by Bruno Garotti
+select * from netflix_titles where director ='Bruno Garotti';
+
+-- Display content released between 2020 and 2021
+select * from netflix_titles where  release_year between '2020' and '2021';
+
+-- Display directors whose name starts with 'An'
+select *from netflix_titles where director like 'An%';
+
+-- Display first 10 records
+select  * from netflix_titles limit 10;
+
+-- Write a query to display the count of Movies and TV Shows separately.
+select type,
+count(*) as total_type 
+from netflix_titles
+group by type;
+
+-- Write a query to show the top 10 most frequently used ratings on Netflix.
+select rating,
+count(*) as total_rating
+from netflix_titles
+group by rating
+order by total_rating desc
+limit 10;
+
+-- Write a query to count the total content released in the year 2020. 
+select release_year,
+count(*) as total_year
+from netflix_titles
+where release_year= 2020
+group by release_year;
+
+-- Write a query to count the total number of content items from India. 
+select country,
+count(*) as total_country
+from netflix_titles
+where country = 'India'
+group by country;
+-- and
+select * from netflix_titles where country ='India';
+
+-- Write a query to display the top 5 directors with the highest number of content uploads. 
+select director,
+count(*) as total_director
+from netflix_titles
+group by director
+order by total_director desc
+limit 5;
+
+-- Write a query to display the count of content based on type.
+select type,
+count(*) as total_type
+from netflix_titles
+group by type;
+
+-- Write a query to count content released after 2018 year-wise.
+select release_year,
+count(*) as total_year
+from netflix_titles
+where release_year >2018
+group by release_year;
+select * from netflix_titles where type='Movie' and release_year >2018;
+
+-- Write a query to count the total number of content items with TV-MA rating.
+select rating,
+count(*) as total_count
+from netflix_titles
+where rating ='TV-MA'
+GROUP BY rating;
+select count(*) from netflix_titles where rating ='TV-MA';
+
+-- Write a query to display the top Movies based on duration.
+select type,
+count(duration) as total_type
+from netflix_titles
+where type='Movie'
+order by total_type desc
+limit 5;
+
+-- Write a query to display the top 10 Movies with the longest duration. 
+select title,duration
+from netflix_titles
+where type='Movie'
+order by duration desc
+limit 10;
