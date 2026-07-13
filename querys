@@ -74,12 +74,11 @@ GROUP BY rating;
 select count(*) from netflix_titles where rating ='TV-MA';
 
 -- Write a query to display the top Movies based on duration.
-select type,
-count(duration) as total_type
+select title,duration
 from netflix_titles
-where type='Movie'
-order by total_type desc
-limit 5;
+where type='Movie' 
+order by cast(replace(duration,' min', '' )as unsigned)desc
+limit 10;
 
 -- Write a query to display the top 10 Movies with the longest duration. 
 select title,duration
